@@ -1,0 +1,36 @@
+services:
+  vpn-bridge-emp-001:
+    container_name: vpn-bridge-emp-001
+    image: d3ividdy/vpn-bridge:0.0.1
+    restart: always
+    environment:
+      - LOCAL_PORT=3001
+      - REMOTE_IP=10.255.255.10
+      - REMOTE_PORT=3000
+      - PROTOCOL=tcp
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./client01.ovpn:/ovpn/file/client.ovpn
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+
+  vpn-bridge-emp-002:
+    container_name: vpn-bridge-emp-002
+    image: d3ividdy/vpn-bridge:0.0.1
+    restart: always
+    environment:
+      - LOCAL_PORT=3002
+      - REMOTE_IP=10.255.255.10
+      - REMOTE_PORT=3000
+      - PROTOCOL=tcp
+    ports:
+      - "3002:3002"
+    volumes:
+      - ./client02.ovpn:/ovpn/file/client.ovpn
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
