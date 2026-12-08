@@ -18,7 +18,7 @@ docker run -d \
   -v ./client01.ovpn:/ovpn/file/client.ovpn \
   --cap-add=NET_ADMIN \
   --device /dev/net/tun \
-  d3ividdy/vpn-bridge:0.0.1
+  d3ividdy/vpn-bridge:0.0.2
 ```
 
 docker compose (v2 builtin)
@@ -27,7 +27,7 @@ docker compose (v2 builtin)
 services:
   vpn-bridge-emp-001:
     container_name: vpn-bridge-emp-001
-    image: d3ividdy/vpn-bridge:0.0.1
+    image: d3ividdy/vpn-bridge:0.0.2
     restart: always
     environment:
       - LOCAL_PORT=3001               # porta local exposta

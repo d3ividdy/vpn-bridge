@@ -1,7 +1,7 @@
 services:
   vpn-bridge-emp-001:
     container_name: vpn-bridge-emp-001
-    image: d3ividdy/vpn-bridge:0.0.1
+    image: d3ividdy/vpn-bridge:0.0.2
     restart: always
     environment:
       - LOCAL_PORT=3001
@@ -19,7 +19,7 @@ services:
 
   vpn-bridge-emp-002:
     container_name: vpn-bridge-emp-002
-    image: d3ividdy/vpn-bridge:0.0.1
+    image: d3ividdy/vpn-bridge:0.0.2
     restart: always
     environment:
       - LOCAL_PORT=3002
